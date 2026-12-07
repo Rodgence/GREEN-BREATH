@@ -1,6 +1,5 @@
-# The domain root is the Laravel project directory (/greenbreath.org).
-# Route requests through Laravel's public/ front controller.
-# The preferred setup is still a document root of /greenbreath.org/public.
+# The domain root is /greenbreath.org (the Laravel project directory).
+# Send requests through Laravel's public/ front controller.
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
@@ -11,8 +10,3 @@
     RewriteCond %{REQUEST_URI} !^/public
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
-
-# Block direct access to configuration and source files.
-<FilesMatch "^(\.env.*|composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml|README\.md|AGENTS\.md)$">
-    Require all denied
-</FilesMatch>

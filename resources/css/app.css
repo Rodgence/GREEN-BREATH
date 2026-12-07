@@ -231,3 +231,26 @@
         color: #8fd14f;
     }
 }
+.auth-brand {
+    --background: #ffffff;
+    --foreground: #14281f;
+    --card: #ffffff;
+    --card-foreground: #14281f;
+    --popover: #ffffff;
+    --popover-foreground: #14281f;
+    --primary: #0b3d2e;
+    --primary-foreground: #ffffff;
+    --secondary: #f3f7f4;
+    --secondary-foreground: #0b3d2e;
+    --muted: #f3f7f4;
+    --muted-foreground: #5b7065;
+    --accent: #e7f5e9;
+    --accent-foreground: #0b3d2e;
+    --destructive: #dc2626;
+    --destructive-foreground: #ffffff;
+    --border: #d8e2da;
+    --input: #d8e2da;
+    --ring: #2f9e44;
+    --radius: 0.625rem;
+    color-scheme: light;
+}

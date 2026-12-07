@@ -132,33 +132,12 @@ class PageSeeder extends Seeder
             'primary_label' => ['en' => 'Support this campaign', 'sw' => 'Saidia kampeni hii'],
         ], ['background' => 'muted']);
 
-        $this->addSection($page, 'testimonials', [
-            'heading' => ['en' => 'Voices from the communities we serve', 'sw' => 'Sauti kutoka kwa jamii tunazozihudumia'],
-            'items' => [
-                'en' => [
-                    'Neema M. | Community nursery group, Mbezi | "The quarry used to be a dangerous hole. Now our group raises seedlings there and the land is coming back."',
-                    'Hamisi J. | Village leader, Ngerengere | "We see the riverbank holding again. The training helped us understand why the river matters to all of us."',
-                    'Grace T. | Teacher, Wazo | "Our pupils now run a waste collection club. They teach their parents what they learn."',
-                ],
-                'sw' => [
-                    'Neema M. | Kikundi cha kitalu cha jamii, Mbezi | "Chimbo kilikuwa shimo hatari. Sasa kikundi chetu kinakuza miche hapo na ardhi inarejea."',
-                    'Hamisi J. | Kiongozi wa kijiji, Ngerengere | "Tunaona kingo za mto zikishikilia tena. Mafunzo yametusaidia kuelewa kwa nini mto ni muhimu kwa sisi sote."',
-                    'Grace T. | Mwalimu, Wazo | "Wanafunzi wetu sasa wana klabu ya kukusanya taka. Wanawafundisha wazazi wao kile wanachojifunza."',
-                ],
-            ],
-        ], ['background' => 'light']);
-
         $this->addSection($page, 'partners', [
             'heading' => ['en' => 'Working in partnership', 'sw' => 'Tunafanya kazi kwa ushirikiano'],
             'intro' => [
                 'en' => 'We collaborate with government, development partners, companies, community groups and research institutions.',
                 'sw' => 'Tunashirikiana na serikali, washirika wa maendeleo, makampuni, vikundi vya jamii na taasisi za utafiti.',
             ],
-        ]);
-
-        $this->addSection($page, 'team', [
-            'heading' => ['en' => 'The people behind GREEN BREATH', 'sw' => 'Watu nyuma ya GREEN BREATH'],
-            'limit' => 4,
         ]);
 
         $this->addSection($page, 'gallery', [
@@ -191,121 +170,139 @@ class PageSeeder extends Seeder
     {
         $page = $this->createPage([
             'slug' => 'about',
-            'is_home' => false,
             'title' => ['en' => 'About Us', 'sw' => 'Kuhusu Sisi'],
-            'subtitle' => [
-                'en' => 'Who we are, why we exist and how we work.',
-                'sw' => 'Sisi ni nani, kwa nini tupo na tunafanya kazi vipi.',
-            ],
-            'meta_title' => ['en' => 'About GREEN BREATH', 'sw' => 'Kuhusu GREEN BREATH'],
-            'meta_description' => [
-                'en' => 'Learn about GREEN BREATH, a Tanzanian environmental NGO restoring degraded landscapes and renewing livelihoods.',
-                'sw' => 'Jifunze kuhusu GREEN BREATH, taasisi ya mazingira ya Tanzania inayorejesha mandhari zilizoharibika na kuhuisha maisha.',
-            ],
+            'subtitle' => ['en' => 'Who we are, why we exist and how we restore the landscapes others leave behind.'],
+            'meta_title' => ['en' => 'About GREEN BREATH'],
+            'meta_description' => ['en' => 'GREEN BREATH is a Tanzanian environmental NGO restoring, protecting and conserving the environment while creating livelihoods for communities.'],
         ]);
 
         $this->addSection($page, 'hero', [
             'title' => ['en' => 'About GREEN BREATH', 'sw' => 'Kuhusu GREEN BREATH'],
-            'subtitle' => [
-                'en' => 'A Tanzanian environmental organisation restoring degraded and overlooked landscapes while improving community livelihoods.',
-                'sw' => 'Taasisi ya mazingira ya Tanzania inayorejesha mandhari zilizoharibika na zilizosahaulika huku ikiboresha maisha ya jamii.',
-            ],
+            'subtitle' => ['en' => 'A Tanzanian environmental non-governmental organisation restoring, protecting and conserving the environment while helping communities earn a living from caring for it.'],
             'image' => 'gallery/about.jpg',
-            'primary_label' => ['en' => 'Our programmes', 'sw' => 'Programu zetu'],
+            'primary_label' => ['en' => 'Our programmes'],
             'primary_url' => '/programmes',
-            'secondary_label' => ['en' => 'Meet the team', 'sw' => 'Kutana na timu'],
-            'secondary_url' => '#people',
+            'secondary_label' => ['en' => 'Work with us'],
+            'secondary_url' => '/contact',
             'overlay' => true,
         ], ['padding' => 'md'], 'About hero');
 
+        $whoWeAre = <<<'HTML'
+<p>GREEN BREATH is a Tanzanian environmental non-governmental organisation that works to restore, protect and conserve the environment. We also help the communities who depend on that land earn a living from caring for it.</p>
+<p>We are registered under the NGO Act (Registration No. 00NGO/R/10323) and based in Mbezi Juu, Kinondoni, Dar es Salaam. Our work reaches communities across Tanzania.</p>
+HTML;
+
+        $ourStory = <<<'HTML'
+<p>GREEN BREATH started in the field before it existed on paper. Our founding team volunteered with an environmental group in Muheza, Tanga, encouraging farmers to grow bamboo for an established processor. There we saw land can recover when people have a reason to restore it. A single bamboo field can hold soil in place, provide materials, and give a family a regular income.</p>
+<p>That experience shaped our founding idea: environmental restoration lasts when it also pays the people doing it. GREEN BREATH was formally registered in September 2026 to take that idea further.</p>
+HTML;
+
+        $ourFocus = <<<'HTML'
+<p>Most conservation funding goes to landscapes that are still fairly healthy. We focus on the places that get overlooked:</p>
+<ul>
+<li>old mining sites and quarries</li>
+<li>borrow pits and dumpsites</li>
+<li>riverbeds and banks damaged by sand mining</li>
+<li>abandoned estates</li>
+</ul>
+<p>We call these orphaned landscapes. Few organisations work on them, and they are often where restoration can change the most.</p>
+HTML;
+
+        $mission = <<<'HTML'
+<p>To restore, rehabilitate, protect and conserve Tanzania's environment, to raise awareness of climate change, and to create income and livelihoods for communities through the restoration process.</p>
+HTML;
+
+        $vision = <<<'HTML'
+<p>A Tanzania where degraded land becomes productive again, and where every community has a stake in a healthy environment and benefits from it.</p>
+HTML;
+
+        $whatWeDo = <<<'HTML'
+<p>We organise our work around six programme areas.</p>
+<ul>
+<li>🌱 <strong>Green Restoration &amp; Forestry</strong> — We rebuild degraded land through agroforestry, tree and bamboo nurseries, riverbank restoration and environmental assessments.</li>
+<li>⚡ <strong>Green Energy</strong> — We promote cleaner alternatives to firewood and traditional charcoal, including biomass energy, green charcoal and research into sustainable energy.</li>
+<li>♻️ <strong>Green Products &amp; Sustainable Materials</strong> — We turn waste into value, for example organic fertiliser from household food waste and greener construction materials such as bamboo-based products.</li>
+<li>📚 <strong>Green Education &amp; Environmental Awareness</strong> — We build environmental awareness through community clean-ups, workshops, training, conferences and environmental clubs for children.</li>
+<li>❤️ <strong>Health &amp; Environment</strong> — We work on the links between a clean environment and community health, including better waste handling, cleaner air and safer water sources.</li>
+<li>💼 <strong>Economy &amp; Environment</strong> — We show that protecting the environment can drive economic development. Bamboo and agroforestry value chains, ecosystem services and carbon finance can all bring income to communities.</li>
+</ul>
+HTML;
+
+        $approach = <<<'HTML'
+<p>Our approach follows a simple pathway: bamboo → agroforestry → clean-energy alternatives.</p>
+<ul>
+<li>Bamboo grows fast, stabilises damaged soil and riverbanks, and can be harvested year after year.</li>
+<li>Agroforestry builds on that cover, bringing back biodiversity and giving farmers more than one source of income.</li>
+<li>Clean-energy alternatives cut the pressure on forests that comes from cooking fuel. That stops the cycle of degradation where it starts.</li>
+</ul>
+<p>We work with communities, local government, the private sector and development partners. Our work is aligned with national and regional frameworks, including the AFR100 initiative and Tanzania's National Biodiversity Strategy and Action Plan (NBDSAP 2023–2031).</p>
+HTML;
+
+        $ourPeople = <<<'HTML'
+<p>GREEN BREATH is led by a Board of Directors and run by a management team of Tanzanian professionals in environment, finance, operations and community development. They bring hands-on experience from bamboo value chains, land restoration and enterprise.</p>
+HTML;
+
+        $workWithUs = <<<'HTML'
+<p>Whatever your role, there is a place for you in GREEN BREATH:</p>
+<ul>
+<li><strong>Communities:</strong> become restoration partners.</li>
+<li><strong>Donors and development partners:</strong> fund lasting change.</li>
+<li><strong>Companies:</strong> meet your environmental obligations.</li>
+<li><strong>Volunteers:</strong> give your time and skills.</li>
+</ul>
+<p>Mbezi Juu, Kinondoni, Dar es Salaam, Tanzania<br>
+Email: <a href="mailto:director@greenbreath.org">director@greenbreath.org</a><br>
+Website: <a href="https://greenbreath.org">greenbreath.org</a></p>
+HTML;
+
         $this->addSection($page, 'rich_text', [
-            'heading' => ['en' => 'Who we are', 'sw' => 'Sisi ni nani'],
-            'body' => [
-                'en' => '<p>GREEN BREATH is a Tanzanian non-governmental organisation committed to restoring, protecting, rehabilitating and conserving the environment while improving the livelihoods of communities. We are registered under registration number 00NGO/R/10323 and based in Mbezi Juu, Kinondoni, Dar es Salaam.</p><p>We focus on degraded and overlooked landscapes: abandoned mining sites, quarries, borrow pits, dumpsites, damaged riverbanks and abandoned estates. These are places where environmental damage and community disadvantage reinforce one another - and where practical restoration can change both.</p>',
-                'sw' => '<p>GREEN BREATH ni taasisi isiyo ya kiserikali ya Tanzania iliyojitolea kurejesha, kulinda, kurekebisha na kuhifadhi mazingira huku ikiboresha maisha ya jamii. Tumesajiliwa kwa namba 00NGO/R/10323 na tuna makao yetu Mbezi Juu, Kinondoni, Dar es Salaam.</p><p>Tunazingatia mandhari zilizoharibika na zilizosahaulika: maeneo yaliyoachwa ya uchimbaji madini, machimbo, mashimo ya udongo, madampo, kingo za mito zilizoharibika na majumba yaliyoachwa. Haya ni maeneo ambapo uharibifu wa mazingira na umaskini wa jamii huimarishana - na ambapo urejeshaji wa vitendo unaweza kubadilisha yote mawili.</p>',
-            ],
+            'heading' => ['en' => 'Who We Are'],
+            'body' => ['en' => $whoWeAre],
         ]);
 
         $this->addSection($page, 'rich_text', [
-            'heading' => ['en' => 'Our story', 'sw' => 'Historia yetu'],
-            'body' => [
-                'en' => '<p>GREEN BREATH grew from a simple observation: the most damaged places in our landscapes were also the most ignored. Communities living beside abandoned quarries, dumpsites and eroded riverbanks carried the health, safety and livelihood costs of degradation, with little support to reverse it.</p><p>We began by working with local groups to stabilise eroded sites, raise native seedlings and clean priority waste streams. That work showed that restoration can be a practical livelihood pathway when it is designed with communities rather than for them. Today we work across six programme areas that connect land, energy, materials, education, health and economic opportunity.</p>',
-                'sw' => '<p>GREEN BREATH ilianza kutokana na uchunguzi rahisi: maeneo yaliyoharibika zaidi katika mandhari zetu ndiyo yaliyopuuzwa zaidi. Jamii zinazoishi kando ya machimbo yaliyoachwa, madampo na kingo za mito zilizomomonyoka zilibeba gharama za afya, usalama na maisha ya uharibifu huo, bila msaada wa kutosha kuubadilisha.</p><p>Tulianza kwa kufanya kazi na vikundi vya jamii kutuliza maeneo yaliyomomonyoka, kukuza miche asilia na kusafisha taka za kipaumbele. Kazi hiyo ilionyesha kwamba urejeshaji unaweza kuwa njia ya vitendo ya kujipatia riziki unapoundwa pamoja na jamii badala ya kuifanyia jamii. Leo tunafanya kazi katika maeneo sita ya programu yanayounganisha ardhi, nishati, bidhaa, elimu, afya na fursa za kiuchumi.</p>',
-            ],
+            'heading' => ['en' => 'Our Story'],
+            'body' => ['en' => $ourStory],
         ]);
+
+        $this->addSection($page, 'rich_text', [
+            'heading' => ['en' => 'Our Focus: Landscapes Others Leave Behind'],
+            'body' => ['en' => $ourFocus],
+        ], ['background' => 'muted']);
 
         $this->addSection($page, 'text_image', [
-            'heading' => ['en' => 'Our mission', 'sw' => 'Dhamira yetu'],
-            'body' => [
-                'en' => '<p>To restore, protect, rehabilitate and conserve degraded and overlooked landscapes in Tanzania while improving the livelihoods of the communities that depend on them.</p><p>We pursue this mission through community-led restoration, green enterprise, environmental education, practical partnerships and transparent accountability.</p>',
-                'sw' => '<p>Kurejesha, kulinda, kurekebisha na kuhifadhi mandhari zilizoharibika na zilizosahaulika nchini Tanzania huku tukiboresha maisha ya jamii zinazozitegemea.</p><p>Tunafikia dhamira hii kupitia urejeshaji unaoongozwa na jamii, biashara za kijani, elimu ya mazingira, ushirikiano wa vitendo na uwajibikaji wa uwazi.</p>',
-            ],
+            'heading' => ['en' => 'Our Mission'],
+            'body' => ['en' => $mission],
             'image' => 'gallery/mission.jpg',
-            'image_position' => 'left',
-        ], ['background' => 'light']);
-
-        $this->addSection($page, 'text_image', [
-            'heading' => ['en' => 'Our vision', 'sw' => 'Maono yetu'],
-            'body' => [
-                'en' => '<p>A Tanzania where degraded land is restored to health, where communities live safely with thriving ecosystems, and where environmental care is a source of dignity, employment and shared prosperity.</p>',
-                'sw' => '<p>Tanzania ambapo ardhi iliyoharibika inarejeshwa kuwa na afya, ambapo jamii zinaishi kwa usalama na mifumo ikolojia inayostawi, na ambapo utunzaji wa mazingira ni chanzo cha heshima, ajira na ustawi wa pamoja.</p>',
-            ],
-            'image' => 'gallery/vision.jpg',
             'image_position' => 'right',
         ]);
 
-        $this->addSection($page, 'rich_text', [
-            'heading' => ['en' => 'Our focus', 'sw' => 'Mtazamo wetu'],
-            'body' => [
-                'en' => '<p>We prioritise sites where degradation is severe, communities are exposed and conventional investment has not reached. Our six programme areas allow us to respond to the full picture: the land, the water, the air, the local economy and the health of the people who live there.</p><ul><li>Abandoned mining sites, quarries and borrow pits</li><li>Dumpsites and uncontrolled waste streams</li><li>Damaged riverbanks and eroded catchments</li><li>Abandoned estates and neglected public land</li><li>Schools, health facilities and community spaces affected by environmental risk</li></ul>',
-                'sw' => '<p>Tunapa kipaumbele maeneo ambapo uharibifu ni mkubwa, jamii zimo hatarini na uwekezaji wa kawaida haujafikia. Maeneo yetu sita ya programu yanaturuhusu kukabiliana na picha kamili: ardhi, maji, hewa, uchumi wa ndani na afya ya watu wanaoishi hapo.</p><ul><li>Maeneo yaliyoachwa ya uchimbaji madini, machimbo na mashimo ya udongo</li><li>Madampo na mitiririko ya taka isiyodhibitiwa</li><li>Kingo za mito zilizoharibika na vyanzo vya maji vilivyomomonyoka</li><li>Majumba yaliyoachwa na ardhi ya umma iliyopuuzwa</li><li>Shule, vituo vya afya na maeneo ya jamii yaliyoathiriwa na hatari za mazingira</li></ul>',
-            ],
-        ], ['background' => 'muted']);
-
-        $this->addSection($page, 'rich_text', [
-            'heading' => ['en' => 'Our approach', 'sw' => 'Mbinu zetu'],
-            'body' => [
-                'en' => '<p><strong>Community first.</strong> Restoration is designed with the people who live with the land. Local groups lead nurseries, monitoring, waste collection and site care.</p><p><strong>Evidence and verification.</strong> We measure what changes. Impact indicators are recorded, reviewed and marked as verified only when supporting evidence exists.</p><p><strong>Livelihoods and enterprise.</strong> Restoration work creates paid opportunities, and green enterprises turn recovered materials and native seedlings into lasting income.</p><p><strong>Partnership and transparency.</strong> We work with government, development partners, companies and research institutions, and we publish clear financial and impact information.</p>',
-                'sw' => '<p><strong>Jamii kwanza.</strong> Urejeshaji unaundwa pamoja na watu wanaoishi na ardhi. Vikundi vya jamii vinaongoza vitalu, ufuatiliaji, ukusanyaji wa taka na utunzaji wa maeneo.</p><p><strong>Ushahidi na uthibitisho.</strong> Tunapima kinachobadilika. Viashiria vya matokeo hurekodiwa, kupitiwa na kuwekwa kama vilivyothibitishwa pale tu ushahidi unaotegemea upo.</p><p><strong>Maisha na biashara.</strong> Kazi za urejeshaji huunda fursa zenye malipo, na biashara za kijani hugeuza vifaa vilivyorejeshwa na miche asilia kuwa kipato cha kudumu.</p><p><strong>Ushirikiano na uwazi.</strong> Tunafanya kazi na serikali, washirika wa maendeleo, makampuni na taasisi za utafiti, na tunachapisha taarifa wazi za fedha na matokeo.</p>',
-            ],
-        ]);
-
-        $this->addSection($page, 'stats', [
-            'heading' => ['en' => 'Our organisation at a glance', 'sw' => 'Taasisi yetu kwa muhtasari'],
-            'items' => [
-                'en' => ['6 | Programme areas', '36 | Communities reached', '480 | Hectares under restoration', '12,500 | Trees planted'],
-                'sw' => ['6 | Maeneo ya programu', '36 | Jamii zilizofikiwa', '480 | Hekta zinazorejeshwa', '12,500 | Miti iliyopandwa'],
-            ],
-        ], ['background' => 'primary']);
-
-        $this->addSection($page, 'rich_text', [
-            'heading' => ['en' => 'Organisational registration and governance', 'sw' => 'Usajili na utawala wa taasisi'],
-            'body' => [
-                'en' => '<p>GREEN BREATH is registered with the Tanzanian NGO Coordination Board under registration number <strong>00NGO/R/10323</strong>. The organisation is governed by its constitution and board, and operates under approved policies for finance, procurement, safeguarding, data protection and environmental management.</p><p>Registered office: Mbezi Juu, Kinondoni, Dar es Salaam, Tanzania. Official contact: <a href="mailto:director@greenbreath.org">director@greenbreath.org</a>.</p>',
-                'sw' => '<p>GREEN BREATH imesajiliwa na Bodi ya Uratibu wa Taasisi zisizo za Kiserikali Tanzania kwa namba ya usajili <strong>00NGO/R/10323</strong>. Taasisi inaongozwa na katiba yake na bodi, na inafanya kazi chini ya sera zilizoidhinishwa za fedha, ununuzi, ulinzi wa watoto na watu walio hatarini, ulinzi wa data na usimamizi wa mazingira.</p><p>Ofisi iliyosajiliwa: Mbezi Juu, Kinondoni, Dar es Salaam, Tanzania. Mawasiliano rasmi: <a href="mailto:director@greenbreath.org">director@greenbreath.org</a>.</p>',
-            ],
+        $this->addSection($page, 'text_image', [
+            'heading' => ['en' => 'Our Vision'],
+            'body' => ['en' => $vision],
+            'image' => 'gallery/vision.jpg',
+            'image_position' => 'left',
         ], ['background' => 'light']);
 
         $this->addSection($page, 'rich_text', [
-            'heading' => ['en' => 'Environmental strategies and institutional alignment', 'sw' => 'Mikakati ya mazingira na uwiano wa kitaasisi'],
-            'body' => [
-                'en' => '<p>Our work is aligned with Tanzania\'s national environmental priorities and international commitments on land restoration, climate resilience, biodiversity and sustainable waste management. We combine site-level restoration with community capacity building and enterprise development so that environmental gains are maintained beyond project cycles.</p><p>We seek partnerships that strengthen institutional capacity, share technical knowledge and support transparent, measurable outcomes.</p>',
-                'sw' => '<p>Kazi yetu inaendana na vipaumbele vya kitaifa vya mazingira vya Tanzania na ahadi za kimataifa kuhusu urejeshaji wa ardhi, ustahimilivu wa tabianchi, bioanuwai na usimamizi endelevu wa taka. Tunaunganisha urejeshaji wa eneo maalum na kujenga uwezo wa jamii na maendeleo ya biashara ili faida za mazingira zidumishwe zaidi ya vipindi vya miradi.</p><p>Tunatafuta ushirikiano unaoimarisha uwezo wa kitaasisi, kushirikiana maarifa ya kiufundi na kusaidia matokeo ya uwazi na yanayopimika.</p>',
-            ],
+            'heading' => ['en' => 'What We Do'],
+            'body' => ['en' => $whatWeDo],
         ]);
 
-        $this->addSection($page, 'team', [
-            'heading' => ['en' => 'Our people', 'sw' => 'Watu wetu'],
-            'limit' => 8,
+        $this->addSection($page, 'rich_text', [
+            'heading' => ['en' => 'Our Approach'],
+            'body' => ['en' => $approach],
+        ], ['background' => 'light']);
+
+        $this->addSection($page, 'rich_text', [
+            'heading' => ['en' => 'Our People'],
+            'body' => ['en' => $ourPeople],
+        ]);
+
+        $this->addSection($page, 'rich_text', [
+            'heading' => ['en' => 'Work With Us'],
+            'body' => ['en' => $workWithUs],
         ], ['background' => 'muted']);
-
-        $this->addSection($page, 'partners', [
-            'heading' => ['en' => 'Partnerships and institutional alignment', 'sw' => 'Ushirikiano na uwiano wa kitaasisi'],
-            'intro' => [
-                'en' => 'We work with public institutions, development partners, companies and community organisations that share our commitment to restoration and accountable development.',
-                'sw' => 'Tunafanya kazi na taasisi za umma, washirika wa maendeleo, makampuni na taasisi za jamii zinazoshiriki dhamira yetu ya urejeshaji na maendeleo yenye uwajibikaji.',
-            ],
-        ]);
     }
 
     protected function contactPage(): void

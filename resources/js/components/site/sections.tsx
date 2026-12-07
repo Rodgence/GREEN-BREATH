@@ -716,6 +716,10 @@ const renderers: Record<string, (props: { section: Section; locale: string }) =>
 };
 
 export function SectionRenderer({ section, locale }: { section: Section; locale: string }) {
+    if (section.type === 'project_cards' && ((section.data.projects ?? []) as unknown[]).length === 0) {
+        return null;
+    }
+
     if (section.type === 'hero') {
         return <Hero section={section} locale={locale} />;
     }

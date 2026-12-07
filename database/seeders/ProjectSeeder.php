@@ -13,6 +13,9 @@ class ProjectSeeder extends Seeder
 {
     public function run(): void
     {
+        // Demo projects are intentionally disabled until GREEN BREATH publishes real projects.
+        return;
+
         $projects = [
             [
                 'code' => 'GBR-001',

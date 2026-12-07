@@ -14,7 +14,6 @@ class DatabaseSeeder extends Seeder
             MediaSeeder::class,
             MenuSeeder::class,
             ProgrammeSeeder::class,
-            ProjectSeeder::class,
             CampaignSeeder::class,
             PageSeeder::class,
             ContentSeeder::class,

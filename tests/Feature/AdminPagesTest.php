@@ -29,6 +29,19 @@ class AdminPagesTest extends TestCase
     {
         parent::setUp();
         $this->seed(DatabaseSeeder::class);
+
+        if (! Project::query()->exists()) {
+            Project::query()->create([
+                'code' => 'TEST-001',
+                'slug' => 'test-project',
+                'title' => ['en' => 'Test project', 'sw' => 'Mradi wa majaribio'],
+                'summary' => ['en' => 'Test project summary', 'sw' => 'Muhtasari wa mradi'],
+                'programme_id' => Programme::query()->value('id'),
+                'status' => 'planned',
+                'currency' => 'TZS',
+                'published_at' => now(),
+            ]);
+        }
     }
 
     public function test_all_admin_index_and_edit_pages_render(): void

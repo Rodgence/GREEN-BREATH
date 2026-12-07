@@ -177,6 +177,7 @@ export default function PublicLayout({ children, meta, preview = false }: Public
                 <link rel="alternate" hrefLang="en" href={enHref} />
                 <link rel="alternate" hrefLang="sw" href={swHref} />
                 <link rel="alternate" hrefLang="x-default" href={enHref} />
+                {settings.favicon && <link rel="icon" href={settings.favicon} />}
                 {meta?.published_at && <meta property="article:published_time" content={meta.published_at} />}
             </Head>
 

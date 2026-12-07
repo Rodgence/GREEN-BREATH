@@ -4,7 +4,11 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title inertia>{{ config('app.name', 'Laravel') }}</title>
+        <title inertia>{{ config('app.name', 'GREEN BREATH') }}</title>
+
+        <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700|fraunces:600,700" rel="stylesheet" />

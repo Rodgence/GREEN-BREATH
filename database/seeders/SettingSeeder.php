@@ -19,7 +19,7 @@ class SettingSeeder extends Seeder
             ['key' => 'accent_color', 'value' => '#2F9E44', 'group' => 'general', 'type' => 'text'],
 
             ['key' => 'contact_email', 'value' => 'director@greenbreath.org', 'group' => 'contact', 'type' => 'email'],
-            ['key' => 'contact_phone', 'value' => '+255 000 000 000', 'group' => 'contact', 'type' => 'text'],
+            ['key' => 'contact_phone', 'value' => '+255 767 956 450', 'group' => 'contact', 'type' => 'text'],
             ['key' => 'contact_address', 'value' => 'Mbezi Juu, Kinondoni, Dar es Salaam, Tanzania', 'group' => 'contact', 'type' => 'textarea'],
             ['key' => 'office_hours', 'value' => 'Monday to Friday, 08:00 - 17:00 EAT', 'group' => 'contact', 'type' => 'text'],
             ['key' => 'map_embed', 'value' => 'https://www.openstreetmap.org/export/embed.html?bbox=39.15%2C-6.78%2C39.30%2C-6.66&layer=mapnik&marker=-6.72%2C39.23', 'group' => 'contact', 'type' => 'textarea'],

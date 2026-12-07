@@ -8,28 +8,31 @@
 - `https://greenbreath.org/public/build/...` → 404 because the compiled frontend assets are missing on the server.
 - `https://greenbreath.org/public/storage/...` → 404 because `php artisan storage:link` has not been run.
 
-## 1. Fix the document root (recommended)
+## 1. Serve Laravel from the domain root (`/greenbreath.org`)
 
-In cPanel:
+The domain currently points at the Laravel project directory, but Laravel's web entry point is the `public/` subdirectory. That is why `/` returns a server 404 and `/public/` returns a Laravel 404: `/public` is a filesystem folder, not a route.
 
-1. Open **Domains** → `greenbreath.org` → **Manage**.
-2. Set **Document Root** to:
+### Option A — change the document root (most secure)
 
-   ```
-   /home/rodline1/public_html/public
-   ```
+In cPanel, set the document root for `greenbreath.org` to:
 
-3. Save, then open `https://greenbreath.org/`.
+```
+/greenbreath.org/public
+```
 
-This keeps the Laravel application files outside the web root and makes `/`, `/admin`, `/build/...` and `/storage/...` resolve correctly.
+(or the absolute equivalent, e.g. `/home/rodline1/greenbreath.org/public`). Then open `https://greenbreath.org/`.
 
-### If the host refuses to change the document root
+### Option B — keep the document root at `/greenbreath.org`
 
-Use the root rewrite fallback in `deployment/root.htaccess`:
+The repository includes a root `.htaccess` that rewrites requests into `public/`. Upload or pull it to:
 
-1. Upload it to `public_html/.htaccess` (rename to `.htaccess`).
-2. Also block direct access to sensitive files as shown in the file.
-3. This is a workaround only; changing the document root to `public` is the correct, secure configuration.
+```
+/greenbreath.org/.htaccess
+```
+
+It also blocks direct access to `.env`, `composer.json`, `app/`, `vendor/`, `database/`, `deployment/` and other source files. Make sure Apache `mod_rewrite` and `AllowOverride` are enabled for the domain. If the server already has a root `.htaccess`, merge these rules instead of overwriting it.
+
+Never use `https://greenbreath.org/public/` as the site address.
 
 ## 2. Set the database password
 
@@ -63,10 +66,10 @@ If cPanel shows a different database host, use it instead of `localhost`.
 
 ### Option B — cPanel Terminal / SSH
 
-If the code is deployed to `/home/rodline1/public_html`:
+If the code is deployed to `/greenbreath.org`:
 
 ```bash
-cd /home/rodline1/public_html
+cd /greenbreath.org
 php artisan migrate --seed --force
 ```
 
@@ -98,7 +101,7 @@ The Laravel `.gitignore` excludes `public/build`, so Git deployments do not incl
 In cPanel Terminal / SSH:
 
 ```bash
-cd /home/rodline1/public_html
+cd /greenbreath.org
 php artisan storage:link
 ```
 
@@ -109,7 +112,7 @@ If terminal access is unavailable, ask the host to create the symlink or run the
 ## 7. Permissions and caches
 
 ```bash
-cd /home/rodline1/public_html
+cd /greenbreath.org
 chmod -R 775 storage bootstrap/cache
 php artisan optimize:clear
 php artisan optimize

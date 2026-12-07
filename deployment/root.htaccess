@@ -1,15 +1,18 @@
-# Fallback only: use a document root of public/ where possible.
-# Upload this file to public_html/.htaccess if the host cannot change the document root.
+# The domain root is the Laravel project directory (/greenbreath.org).
+# Laravel must be served through its public/ directory, so route all requests there.
+# For the most secure setup, change the document root to this project's public/ folder.
+
+Options -Indexes
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
     RewriteCond %{REQUEST_URI} !^/\.well-known/
-    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteCond %{REQUEST_URI} !^/public
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
 
-# Block direct access to application and source files in the project root.
+# Block direct access to application, source and configuration files.
 <FilesMatch "^(\.env.*|composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml|README\.md|AGENTS\.md)$">
     Require all denied
 </FilesMatch>
